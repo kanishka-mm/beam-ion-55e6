@@ -1,0 +1,360 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-03-05T15:44:02.899450314Z",
+  "total_tasks": 28,
+  "completed_tasks": 8,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "User Model",
+      "description": "Define the User model with fields: id (uuid), email (string), name (string), passwordHash (string), createdAt (timestamp), updatedAt (timestamp). Add indexes on email. Establish relationships: User hasMany Interview, User hasMany Resume.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/User.go"
+    },
+    {
+      "id": "task_002",
+      "category": "database",
+      "type": "model",
+      "title": "JobRole Model",
+      "description": "Define the JobRole model with fields: id (uuid), name (string), description (string), icon (string), category (string), isActive (boolean). Add indexes on name. Establish relationship: JobRole hasMany Interview.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/JobRole.go"
+    },
+    {
+      "id": "task_003",
+      "category": "database",
+      "type": "model",
+      "title": "Interview Model",
+      "description": "Define the Interview model with fields: id (uuid), userId (uuid), roleId (uuid), status (string), difficulty (string), experienceLevel (string), questionCount (integer), overallScore (float), createdAt (timestamp). Add indexes on userId and createdAt. Establish relationships: Interview belongsTo User, Interview hasMany QuestionResult, Interview belongsTo JobRole.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002"
+      ],
+      "file_path": "backend/models/Interview.go"
+    },
+    {
+      "id": "task_004",
+      "category": "database",
+      "type": "model",
+      "title": "QuestionResult Model",
+      "description": "Define the QuestionResult model with fields: id (uuid), interviewId (uuid), question (text), category (string), userAnswer (text), aiFeedback (text), bestAnswer (text), score (float), timeSpent (integer), createdAt (timestamp). Add index on interviewId. Establish relationship: QuestionResult belongsTo Interview.",
+      "status": "pending",
+      "dependencies": [
+        "task_003"
+      ],
+      "file_path": "backend/models/QuestionResult.go"
+    },
+    {
+      "id": "task_005",
+      "category": "database",
+      "type": "model",
+      "title": "Resume Model",
+      "description": "Define the Resume model with fields: id (uuid), userId (uuid), fileName (string), fileUrl (string), parsedData (jsonb), uploadedAt (timestamp). Add index on userId. Establish relationship: Resume belongsTo User.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/models/Resume.go"
+    },
+    {
+      "id": "task_006",
+      "category": "backend",
+      "type": "api",
+      "title": "Auth Register API",
+      "description": "POST /api/auth/register - Register new user account. Accepts email, name, password. Returns email, token, userId. No auth required. Hash password before storage.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/auth_register.go"
+    },
+    {
+      "id": "task_007",
+      "category": "backend",
+      "type": "api",
+      "title": "Auth Login API",
+      "description": "POST /api/auth/login - Authenticate user and return JWT token. Accepts email, password. Returns email, token, userId. No auth required. Validate credentials and generate JWT.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/auth_login.go"
+    },
+    {
+      "id": "task_008",
+      "category": "backend",
+      "type": "api",
+      "title": "Job Roles API",
+      "description": "GET /api/job-roles - Get list of available job roles for interviews. Returns array of roles with id, name, description, icon. No auth required. Used by Home and InterviewSetup pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/routes/job_roles.go"
+    },
+    {
+      "id": "task_009",
+      "category": "backend",
+      "type": "api",
+      "title": "Interview Start API",
+      "description": "POST /api/interview/start - Initialize new interview session. Accepts roleId, difficulty, experienceLevel, questionCount, resumeId. Returns interviewId and firstQuestion. Requires auth. Creates Interview record.",
+      "status": "pending",
+      "dependencies": [
+        "task_003"
+      ],
+      "file_path": "backend/routes/interview_start.go"
+    },
+    {
+      "id": "task_010",
+      "category": "backend",
+      "type": "api",
+      "title": "Interview Question API",
+      "description": "GET /api/interview/question - Get current interview question. Returns question, category, difficulty, questionNumber, totalQuestions. Requires auth. Used by InterviewSession page.",
+      "status": "pending",
+      "dependencies": [
+        "task_003"
+      ],
+      "file_path": "backend/routes/interview_question.go"
+    },
+    {
+      "id": "task_011",
+      "category": "backend",
+      "type": "api",
+      "title": "Submit Answer API",
+      "description": "POST /api/interview/submit-answer - Submit answer for evaluation. Accepts interviewId, questionId, answer, timeSpent. Returns feedback, isComplete, nextQuestion. Requires auth. Creates QuestionResult record.",
+      "status": "pending",
+      "dependencies": [
+        "task_004"
+      ],
+      "file_path": "backend/routes/interview_submit_answer.go"
+    },
+    {
+      "id": "task_012",
+      "category": "backend",
+      "type": "api",
+      "title": "Interview Results API",
+      "description": "GET /api/interview/results - Get detailed results for completed interview. Returns overallScore, questionResults, strengths, improvements, bestAnswers. Requires auth. Used by Results page.",
+      "status": "pending",
+      "dependencies": [
+        "task_004"
+      ],
+      "file_path": "backend/routes/interview_results.go"
+    },
+    {
+      "id": "task_013",
+      "category": "backend",
+      "type": "api",
+      "title": "User Interviews API",
+      "description": "GET /api/user/interviews - Get user's interview history. Returns array of interviews with id, date, role, score, status. Requires auth. Used by Dashboard page.",
+      "status": "pending",
+      "dependencies": [
+        "task_003"
+      ],
+      "file_path": "backend/routes/user_interviews.go"
+    },
+    {
+      "id": "task_014",
+      "category": "backend",
+      "type": "api",
+      "title": "User Progress API",
+      "description": "GET /api/user/progress - Get user's progress and improvement metrics. Returns totalInterviews, averageScore, improvement, scoreHistory. Requires auth. Used by Dashboard page.",
+      "status": "pending",
+      "dependencies": [
+        "task_003"
+      ],
+      "file_path": "backend/routes/user_progress.go"
+    },
+    {
+      "id": "task_015",
+      "category": "backend",
+      "type": "api",
+      "title": "Resume Upload API",
+      "description": "POST /api/resume/upload - Upload and parse resume. Accepts file, fileName. Returns resumeId, parsedData. Requires auth. Used by InterviewSetup page. Store file and parse content.",
+      "status": "pending",
+      "dependencies": [
+        "task_005"
+      ],
+      "file_path": "backend/routes/resume_upload.go"
+    },
+    {
+      "id": "task_016",
+      "category": "frontend",
+      "type": "component",
+      "title": "QuestionCard Component",
+      "description": "Reusable component to display AI-generated interview question with category tag (Technical/Behavioral/Situational) and difficulty indicator. Props: question, category, difficulty, questionNumber, totalQuestions. Used in InterviewSession page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/QuestionCard.jsx"
+    },
+    {
+      "id": "task_017",
+      "category": "frontend",
+      "type": "component",
+      "title": "ScoreGauge Component",
+      "description": "Reusable circular gauge component showing interview score with color-coded performance levels (Excellent/Good/Needs Improvement). Props: score, size, showPercentage. Used in Results and Dashboard pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ScoreGauge.jsx"
+    },
+    {
+      "id": "task_018",
+      "category": "frontend",
+      "type": "component",
+      "title": "AnswerEvaluator Component",
+      "description": "Reusable component to display AI evaluation feedback with specific strengths and improvements. Props: feedback, strengths, improvements, score. Used in Results page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/AnswerEvaluator.jsx"
+    },
+    {
+      "id": "task_019",
+      "category": "frontend",
+      "type": "component",
+      "title": "ResumeUploader Component",
+      "description": "Reusable drag-and-drop resume upload component with file validation and preview. Props: onUpload, acceptedFormats, maxSize. Used in InterviewSetup page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ResumeUploader.jsx"
+    },
+    {
+      "id": "task_020",
+      "category": "frontend",
+      "type": "component",
+      "title": "ProgressBar Component",
+      "description": "Reusable progress bar component showing completion percentage. Props: current, total, showPercentage, color. Used in InterviewSession and InterviewSetup pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ProgressBar.jsx"
+    },
+    {
+      "id": "task_021",
+      "category": "frontend",
+      "type": "page",
+      "title": "Home Page",
+      "description": "Landing page with hero section featuring 3D animated illustration, 3-step process explanation, supported job roles grid, success stories carousel, and CTA to start interview. Uses gradient backgrounds and subtle animations for premium feel. Route: /",
+      "status": "completed",
+      "dependencies": [
+        "task_008"
+      ],
+      "file_path": "frontend/src/pages/Home.jsx",
+      "started_at": "2026-03-05T15:44:05.598437351Z",
+      "completed_at": "2026-03-05T15:50:01.603134038Z"
+    },
+    {
+      "id": "task_022",
+      "category": "frontend",
+      "type": "page",
+      "title": "InterviewSetup Page",
+      "description": "Interview configuration page with job role selection cards, drag-and-drop resume upload, experience level selector, interview preferences (difficulty and question count), and progress indicator. Form validation ensures role selection. Route: /interview/setup",
+      "status": "completed",
+      "dependencies": [
+        "task_008",
+        "task_019",
+        "task_020",
+        "task_009",
+        "task_015"
+      ],
+      "file_path": "frontend/src/pages/InterviewSetup.jsx",
+      "completed_at": "2026-03-05T15:45:06.32480636Z"
+    },
+    {
+      "id": "task_023",
+      "category": "frontend",
+      "type": "page",
+      "title": "InterviewSession Page",
+      "description": "Active interview session page with question display card, answer text area with word count, timer display, submit button (active after 50 words), progress indicator, and pause/end controls. Smooth transitions between questions. Route: /interview/session",
+      "status": "completed",
+      "dependencies": [
+        "task_016",
+        "task_020",
+        "task_010",
+        "task_011"
+      ],
+      "file_path": "frontend/src/pages/InterviewSession.jsx",
+      "completed_at": "2026-03-05T15:48:51.321083637Z"
+    },
+    {
+      "id": "task_024",
+      "category": "frontend",
+      "type": "page",
+      "title": "Results Page",
+      "description": "Interview results page displaying overall score with visual gauge, question-by-question breakdown, strengths and improvements sections, best answer examples, practice recommendations, and download report button. Route: /interview/results",
+      "status": "completed",
+      "dependencies": [
+        "task_017",
+        "task_018",
+        "task_012"
+      ],
+      "file_path": "frontend/src/pages/Results.jsx",
+      "completed_at": "2026-03-05T15:44:40.990015136Z"
+    },
+    {
+      "id": "task_025",
+      "category": "frontend",
+      "type": "page",
+      "title": "Dashboard Page",
+      "description": "User dashboard with interview history table, progress chart showing score improvement, skill analytics by category, quick start card, and achievements section. Responsive layout for mobile/desktop. Route: /dashboard",
+      "status": "completed",
+      "dependencies": [
+        "task_017",
+        "task_013",
+        "task_014"
+      ],
+      "file_path": "frontend/src/pages/Dashboard.jsx",
+      "completed_at": "2026-03-05T15:47:54.50688728Z"
+    },
+    {
+      "id": "task_026",
+      "category": "frontend",
+      "type": "page",
+      "title": "Login Page",
+      "description": "Authentication page with email/password login form, social login options (Google/GitHub), forgot password link, and sign up CTA. Shows loading states and inline error messages. Route: /login",
+      "status": "completed",
+      "dependencies": [
+        "task_007"
+      ],
+      "file_path": "frontend/src/pages/Login.jsx",
+      "completed_at": "2026-03-05T15:44:55.658739986Z"
+    },
+    {
+      "id": "task_027",
+      "category": "frontend",
+      "type": "page",
+      "title": "SignUp Page",
+      "description": "Registration page with name, email, password fields, password strength indicator, terms checkbox, and email verification notice. Shows success toast after registration. Route: /signup",
+      "status": "completed",
+      "dependencies": [
+        "task_006"
+      ],
+      "file_path": "frontend/src/pages/SignUp.jsx",
+      "completed_at": "2026-03-05T15:45:02.631135467Z"
+    },
+    {
+      "id": "task_028",
+      "category": "frontend",
+      "type": "page",
+      "title": "App Component",
+      "description": "Main App component with routing configuration. Must include all frontend pages: Home (/), InterviewSetup (/interview/setup), InterviewSession (/interview/session), Results (/interview/results), Dashboard (/dashboard), Login (/login), SignUp (/signup). Must know all backend API endpoints: /api/auth/register, /api/auth/login, /api/job-roles, /api/interview/start, /api/interview/question, /api/interview/submit-answer, /api/interview/results, /api/user/interviews, /api/user/progress, /api/resume/upload. Must know all database models: User, JobRole, Interview, QuestionResult, Resume. Include navigation header and theme configuration with dark color scheme, primary color #5E6AD2, secondary #7C3AED, accent #00D9FF.",
+      "status": "completed",
+      "dependencies": [
+        "task_021",
+        "task_022",
+        "task_023",
+        "task_024",
+        "task_025",
+        "task_026",
+        "task_027"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "started_at": "2026-03-05T15:50:02.444484063Z",
+      "completed_at": "2026-03-05T15:50:10.637290896Z"
+    }
+  ]
+}

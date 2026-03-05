@@ -1,0 +1,626 @@
+{
+  "project_metadata": {
+    "project_name": "mock-interview",
+    "project_category": "SaaS",
+    "description": "An AI-powered mock interview platform that generates personalized interview questions, evaluates user responses, and provides detailed feedback and scoring to help students prepare for job interviews.",
+    "core_purpose": "Help students practice and improve their interview skills through AI-generated questions and feedback",
+    "target_audience": "Students",
+    "key_features": [
+      "AI-powered question generation",
+      "Real-time answer evaluation",
+      "Personalized feedback with scores",
+      "Resume-based question customization",
+      "Multiple job role support",
+      "Progress tracking"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Landing page showcasing the platform's AI interview preparation features",
+        "sections": [
+          "Hero with 3D animated illustration",
+          "How It Works (3-step process)",
+          "Supported Job Roles Grid",
+          "Success Stories Carousel",
+          "CTA to Start Interview"
+        ],
+        "content_notes": "Hero section features animated illustration of student practicing interview with AI assistant. 3-step process: 1) Select job role, 2) Answer AI questions, 3) Get instant feedback. Job roles grid shows popular roles like Software Engineer, Product Manager, Data Scientist, Marketing Manager, Sales Representative, UX Designer. Each role card has icon and brief description. Success stories show before/after improvement scores. CTA button leads to interview setup page. Use gradient backgrounds and subtle animations for premium feel.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "InterviewSetup",
+        "route": "/interview/setup",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Configure interview session by selecting job role and uploading optional resume",
+        "sections": [
+          "Job Role Selection",
+          "Resume Upload Area",
+          "Experience Level Selector",
+          "Interview Preferences",
+          "Start Interview Button"
+        ],
+        "content_notes": "Job role selection shows cards with role icons and descriptions. Resume upload uses drag-and-drop interface with file preview. Experience level selector has options: Entry Level (0-2 years), Mid Level (3-5 years), Senior Level (5+ years). Interview preferences include question difficulty (Easy/Medium/Hard) and number of questions (5/10/15). Progress indicator shows setup completion. Form validation ensures role selection before proceeding.",
+        "data_needs": [
+          "/api/job-roles"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "InterviewSession",
+        "route": "/interview/session",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Active interview session where users answer AI-generated questions",
+        "sections": [
+          "Question Display Card",
+          "Answer Text Area",
+          "Timer Display",
+          "Submit Answer Button",
+          "Progress Indicator",
+          "Pause/End Interview Controls"
+        ],
+        "content_notes": "Question card displays current question with category tag (Technical/Behavioral/Situational). Answer text area supports rich text formatting and has word count indicator. Timer shows time spent on current question (optional, can be disabled). Submit button becomes active after minimum 50 words typed. Progress indicator shows X/Y questions completed. Pause button saves current state. End interview button confirms before exiting. Smooth transitions between questions with loading states.",
+        "data_needs": [
+          "/api/interview/question",
+          "/api/interview/submit-answer"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Results",
+        "route": "/interview/results",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Display detailed feedback, scores, and best answer examples for completed interview",
+        "sections": [
+          "Overall Score Card",
+          "Question-by-Question Breakdown",
+          "Strengths and Areas for Improvement",
+          "Best Answer Examples",
+          "Practice Recommendations",
+          "Download Report Button"
+        ],
+        "content_notes": "Overall score shows percentage with visual gauge and performance category (Excellent/Good/Needs Improvement). Question breakdown lists each question with individual score, user's answer, AI feedback, and best sample answer. Strengths section highlights what user did well. Areas for improvement provide specific actionable advice. Best answer examples show model responses for each question. Recommendations suggest specific skills to practice. Download button generates PDF report. Share results option available.",
+        "data_needs": [
+          "/api/interview/results"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Dashboard",
+        "route": "/dashboard",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "User dashboard showing interview history, progress tracking, and analytics",
+        "sections": [
+          "Interview History Table",
+          "Progress Chart",
+          "Skill Analytics",
+          "Quick Start Card",
+          "Achievements Section"
+        ],
+        "content_notes": "Interview history shows date, role, score, and status with filter options. Progress chart displays score improvement over time with trend line. Skill analytics break down performance by question category (Technical/Behavioral/Communication). Quick start card allows starting new interview with one click. Achievements show badges earned for milestones (First Interview, Score Improvement, Consistency). Responsive cards layout adjusts for mobile/desktop views.",
+        "data_needs": [
+          "/api/user/interviews",
+          "/api/user/progress",
+          "/api/user/analytics"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Login",
+        "route": "/login",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "User authentication page for existing users",
+        "sections": [
+          "Login Form",
+          "Social Login Options",
+          "Forgot Password Link",
+          "Sign Up CTA"
+        ],
+        "content_notes": "Login form includes email and password fields with validation. Social login options for Google and GitHub. Forgot password link triggers email reset flow. Sign up CTA for new users. Clean card layout with subtle gradient background. Form shows loading state during submission. Error messages appear inline for invalid credentials.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "SignUp",
+        "route": "/signup",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Registration page for new users",
+        "sections": [
+          "Registration Form",
+          "Terms and Conditions",
+          "Email Verification Notice",
+          "Login CTA"
+        ],
+        "content_notes": "Registration form collects name, email, password, and confirm password. Password strength indicator shows requirements. Terms checkbox required before submission. Success message indicates email verification needed. Login CTA for existing users. Form validates email format and password match. Shows success toast after registration.",
+        "data_needs": [],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "sticky",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "Login",
+        "Dashboard",
+        "Start Interview"
+      ]
+    },
+    "theme": {
+      "design_dna": "LINEAR_MODERN",
+      "color_scheme": "dark",
+      "primary_color": "#5E6AD2",
+      "secondary_color": "#7C3AED",
+      "accent_color": "#00D9FF",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "medium",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "QuestionCard",
+        "type": "shared",
+        "used_on": [
+          "InterviewSession"
+        ],
+        "purpose": "Display AI-generated interview question with category and difficulty indicators",
+        "props": [
+          "question",
+          "category",
+          "difficulty",
+          "questionNumber",
+          "totalQuestions"
+        ]
+      },
+      {
+        "component_name": "ScoreGauge",
+        "type": "shared",
+        "used_on": [
+          "Results",
+          "Dashboard"
+        ],
+        "purpose": "Visual circular gauge showing interview score with color-coded performance levels",
+        "props": [
+          "score",
+          "size",
+          "showPercentage"
+        ]
+      },
+      {
+        "component_name": "AnswerEvaluator",
+        "type": "shared",
+        "used_on": [
+          "Results"
+        ],
+        "purpose": "Display AI evaluation feedback with specific strengths and improvements",
+        "props": [
+          "feedback",
+          "strengths",
+          "improvements",
+          "score"
+        ]
+      },
+      {
+        "component_name": "ResumeUploader",
+        "type": "shared",
+        "used_on": [
+          "InterviewSetup"
+        ],
+        "purpose": "Drag-and-drop resume upload with file validation and preview",
+        "props": [
+          "onUpload",
+          "acceptedFormats",
+          "maxSize"
+        ]
+      },
+      {
+        "component_name": "ProgressBar",
+        "type": "shared",
+        "used_on": [
+          "InterviewSession",
+          "InterviewSetup"
+        ],
+        "purpose": "Show interview or setup completion progress",
+        "props": [
+          "current",
+          "total",
+          "showPercentage",
+          "color"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": [
+        "About",
+        "Privacy Policy",
+        "Terms of Service",
+        "Contact",
+        "Help Center"
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/auth/register",
+        "method": "POST",
+        "purpose": "Register new user account",
+        "request_body": {
+          "email": "string",
+          "name": "string",
+          "password": "string"
+        },
+        "response": {
+          "email": "string",
+          "token": "string",
+          "userId": "string"
+        },
+        "auth": false,
+        "used_by": [
+          "SignUp"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user and return JWT token",
+        "request_body": {
+          "email": "string",
+          "password": "string"
+        },
+        "response": {
+          "email": "string",
+          "token": "string",
+          "userId": "string"
+        },
+        "auth": false,
+        "used_by": [
+          "Login"
+        ]
+      },
+      {
+        "endpoint": "/api/job-roles",
+        "method": "GET",
+        "purpose": "Get list of available job roles for interviews",
+        "request_body": {},
+        "response": {
+          "roles": [
+            {
+              "description": "string",
+              "icon": "string",
+              "id": "string",
+              "name": "string"
+            }
+          ]
+        },
+        "auth": false,
+        "used_by": [
+          "Home",
+          "InterviewSetup"
+        ]
+      },
+      {
+        "endpoint": "/api/interview/start",
+        "method": "POST",
+        "purpose": "Initialize new interview session with selected parameters",
+        "request_body": {
+          "difficulty": "string",
+          "experienceLevel": "string",
+          "questionCount": "number",
+          "resumeId": "string",
+          "roleId": "string"
+        },
+        "response": {
+          "firstQuestion": "object",
+          "interviewId": "string"
+        },
+        "auth": true,
+        "used_by": [
+          "InterviewSetup"
+        ]
+      },
+      {
+        "endpoint": "/api/interview/question",
+        "method": "GET",
+        "purpose": "Get current interview question",
+        "request_body": {},
+        "response": {
+          "category": "string",
+          "difficulty": "string",
+          "question": "string",
+          "questionNumber": "number",
+          "totalQuestions": "number"
+        },
+        "auth": true,
+        "used_by": [
+          "InterviewSession"
+        ]
+      },
+      {
+        "endpoint": "/api/interview/submit-answer",
+        "method": "POST",
+        "purpose": "Submit answer for evaluation and get next question or results",
+        "request_body": {
+          "answer": "string",
+          "interviewId": "string",
+          "questionId": "string",
+          "timeSpent": "number"
+        },
+        "response": {
+          "feedback": "object",
+          "isComplete": "boolean",
+          "nextQuestion": "object"
+        },
+        "auth": true,
+        "used_by": [
+          "InterviewSession"
+        ]
+      },
+      {
+        "endpoint": "/api/interview/results",
+        "method": "GET",
+        "purpose": "Get detailed results and feedback for completed interview",
+        "request_body": {},
+        "response": {
+          "bestAnswers": "array",
+          "improvements": "array",
+          "overallScore": "number",
+          "questionResults": "array",
+          "strengths": "array"
+        },
+        "auth": true,
+        "used_by": [
+          "Results"
+        ]
+      },
+      {
+        "endpoint": "/api/user/interviews",
+        "method": "GET",
+        "purpose": "Get user's interview history",
+        "request_body": {},
+        "response": {
+          "interviews": [
+            {
+              "date": "string",
+              "id": "string",
+              "role": "string",
+              "score": "number",
+              "status": "string"
+            }
+          ]
+        },
+        "auth": true,
+        "used_by": [
+          "Dashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/user/progress",
+        "method": "GET",
+        "purpose": "Get user's progress and improvement metrics",
+        "request_body": {},
+        "response": {
+          "averageScore": "number",
+          "improvement": "number",
+          "scoreHistory": "array",
+          "totalInterviews": "number"
+        },
+        "auth": true,
+        "used_by": [
+          "Dashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/resume/upload",
+        "method": "POST",
+        "purpose": "Upload and parse resume for personalized questions",
+        "request_body": {
+          "file": "file",
+          "fileName": "string"
+        },
+        "response": {
+          "parsedData": "object",
+          "resumeId": "string"
+        },
+        "auth": true,
+        "used_by": [
+          "InterviewSetup"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "User",
+          "fields": {
+            "createdAt": "timestamp",
+            "email": "string",
+            "id": "uuid",
+            "name": "string",
+            "passwordHash": "string",
+            "updatedAt": "timestamp"
+          },
+          "relationships": [
+            "User hasMany Interview",
+            "User hasMany Resume"
+          ],
+          "indexes": [
+            "email"
+          ]
+        },
+        {
+          "model_name": "Interview",
+          "fields": {
+            "createdAt": "timestamp",
+            "difficulty": "string",
+            "experienceLevel": "string",
+            "id": "uuid",
+            "overallScore": "float",
+            "questionCount": "integer",
+            "roleId": "uuid",
+            "status": "string",
+            "userId": "uuid"
+          },
+          "relationships": [
+            "Interview belongsTo User",
+            "Interview hasMany QuestionResult",
+            "Interview belongsTo JobRole"
+          ],
+          "indexes": [
+            "userId",
+            "createdAt"
+          ]
+        },
+        {
+          "model_name": "QuestionResult",
+          "fields": {
+            "aiFeedback": "text",
+            "bestAnswer": "text",
+            "category": "string",
+            "createdAt": "timestamp",
+            "id": "uuid",
+            "interviewId": "uuid",
+            "question": "text",
+            "score": "float",
+            "timeSpent": "integer",
+            "userAnswer": "text"
+          },
+          "relationships": [
+            "QuestionResult belongsTo Interview"
+          ],
+          "indexes": [
+            "interviewId"
+          ]
+        },
+        {
+          "model_name": "JobRole",
+          "fields": {
+            "category": "string",
+            "description": "string",
+            "icon": "string",
+            "id": "uuid",
+            "isActive": "boolean",
+            "name": "string"
+          },
+          "relationships": [
+            "JobRole hasMany Interview"
+          ],
+          "indexes": [
+            "name"
+          ]
+        },
+        {
+          "model_name": "Resume",
+          "fields": {
+            "fileName": "string",
+            "fileUrl": "string",
+            "id": "uuid",
+            "parsedData": "jsonb",
+            "uploadedAt": "timestamp",
+            "userId": "uuid"
+          },
+          "relationships": [
+            "Resume belongsTo User"
+          ],
+          "indexes": [
+            "userId"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "jwt",
+      "providers": [
+        "email",
+        "google"
+      ],
+      "protected_apis": [
+        "/api/interview/start",
+        "/api/interview/question",
+        "/api/interview/submit-answer",
+        "/api/interview/results",
+        "/api/user/interviews",
+        "/api/user/progress",
+        "/api/resume/upload"
+      ]
+    },
+    "external_apis": [
+      {
+        "name": "OpenAI GPT",
+        "purpose": "Generate personalized interview questions based on role and resume",
+        "required": true
+      },
+      {
+        "name": "OpenAI GPT",
+        "purpose": "Evaluate user answers and provide detailed feedback with scores",
+        "required": true
+      }
+    ],
+    "file_storage": {
+      "required": true,
+      "types": [
+        "documents"
+      ],
+      "max_size": "5MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS v4",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^19.0.0",
+        "react-dom@^19.0.0",
+        "react-router-dom@^7.0.0",
+        "@tailwindcss/postcss@^4.0.0",
+        "tailwindcss@^4.0.0",
+        "@tailwindcss/vite",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "vite@^6.1.0",
+        "postcss@^8.5.1"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "JWT",
+      "dependencies": [
+        "github.com/golang-jwt/jwt/v5",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/gorilla/mux",
+        "github.com/rs/cors"
+      ]
+    }
+  }
+}
